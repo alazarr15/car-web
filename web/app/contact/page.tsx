@@ -53,7 +53,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           <div className="bg-surface dark:bg-dark-card rounded-2xl p-8 border border-surface-border dark:border-dark-border">
             <h2 className="text-xl font-bold mb-6 font-[family-name:var(--font-display)]">
               Send a Message

@@ -372,7 +372,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto items-start">
               <div className="bg-white dark:bg-dark rounded-2xl p-8 shadow-md border border-surface-border dark:border-dark-border">
                 <h3 className="text-xl font-bold mb-6 font-[family-name:var(--font-display)]">
                   Send a Message
