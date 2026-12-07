@@ -1,0 +1,115 @@
+{
+  "name": "Moges Motors",
+  "legalName": "Moges Motors",
+  "positioning": "EV specialist dealer and expert car advisor in Addis Ababa.",
+  "domain": "https://mogesmotors.works",
+  "story": null,
+  "features": {
+    "phase2Pages": false
+  },
+  "phones": [
+    {
+      "label": "Primary",
+      "e164": "+251909262626",
+      "display": "+251 909 262 626"
+    },
+    {
+      "label": "Secondary",
+      "e164": "+251911019995",
+      "display": "+251 911 019 995"
+    }
+  ],
+  "address": {
+    "area": "Bole, Atlas",
+    "city": "Addis Ababa",
+    "country": "ET",
+    "street": null
+  },
+  "geo": {
+    "lat": 9.005352991055018,
+    "lng": 38.77576707483261
+  },
+  "email": "mogesmotors.et@gmail.com",
+  "hours": null,
+  "social": {
+    "telegram": "https://t.me/mogesmotor",
+    "facebook": "https://www.facebook.com/mogesmotors/",
+    "instagram": "https://www.instagram.com/moges_motors",
+    "youtube": "https://www.youtube.com/@MogesMotors",
+    "tiktok": "https://vm.tiktok.com/ZMBK7CTs9/",
+    "linkedin": "https://www.linkedin.com/in/moges-negash-5a3453377/",
+    "whatsapp": null
+  },
+  "socialPosts": [
+    {
+      "platform": "LinkedIn",
+      "title": "Leopard 5 ወይስ Titanium 7 (Ti7)? — BYD Fangchengbao Comparison",
+      "summary": "A practical breakdown of BYD Fangchengbao's Leopard 5 (Bao 5) off-roader vs. Titanium 7 (Ti7) urban & family SUV—comparing chassis, power, range, and which fits your driving in Ethiopia.",
+      "body": [
+        "በገበያ ላይ ብዙ ሰዎች \"Leopard 05\" እና \"Titanium 07\" ብለው ቢጠሯቸውም፣ በ BYD Fangchengbao ቤተሰብ ውስጥ ሁለት የተለያዩ መስመሮች አሉ፦ Bao (Leopard) Series - ለከባድ Off-Road የተሰሩ (ለምሳሌ Leopard 5) እና Tai / Ti (Titanium) Series - ለከተማ እና ለቤተሰብ ምቾት የተሰሩ (ለምሳሌ Titanium 3 እና Titanium 7)።",
+        "1. Leopard 5 (Bao 5) - Hardcore Off-Roader: እውነተኛ Body-on-Frame (Ladder Frame) ቻሲስ፣ 680 Horsepower (505 kW) | 0-100 km/h በ 4.8 ሰከንድ፣ 3 Differential Locks እና DiSus-P Hydraulic Suspension (እስከ 310 ሚ.ሜ የመሬት ከፍታ)፣ 125–210 ኪ.ሜ በኤሌክትሪክ ብቻ | ከ 1,200 ኪ.ሜ በላይ አጠቃላይ ርቀት።",
+        "2. Titanium 7 (Ti7 / Tai 7) - Urban & Family SUV: Unibody Structure ለስላሳ እና ምቹ የከተማና የአስፋልት ጉዞ (4,999 ሚ.ሜ ርዝመት)፣ እስከ 485 Horsepower (AWD Plug-in Hybrid) ወይም ሙሉ EV አማራጭ፣ በጣም ሰፊ የውስጥ ክፍል፣ Built-in Car Fridge እና በኤክስፖርት ሞዴሎች ባለ 7 ወንበር አማራጭ፣ 135–315 ኪ.ሜ በኤሌክትሪክ ብቻ (እስከ 50 kWh ባትሪ) | እስከ 1,300–1,470 ኪ.ሜ አጠቃላይ ርቀት።",
+        "የቱን ልምረጥ? አዘውትረው ወደ ክልል፣ ወጣ ገባ እና ከባድ Off-Road መንገዶች የሚጓዙ ከሆነ 👉 Leopard 5። ሰፊ የቤተሰብ SUV፣ የከተማ ምቾት እና ረጅም Pure-EV ርቀት በተመጣጣኝ ዋጋ ከፈለጉ 👉 Titanium 7።"
+      ],
+      "image": "/images/posts/leopard-5-vs-titanium-7.webp",
+      "url": "https://www.linkedin.com/in/moges-negash-5a3453377/",
+      "date": "2026-12-05"
+    },
+    {
+      "platform": "LinkedIn",
+      "title": "EV Battery: Cost, Reality & Smart Savings Strategy — የ EV ባትሪ ተጨባጭ እውነታ",
+      "summary": "Why setting aside 20–30% of your monthly EV fuel savings into a dedicated Battery Sinking Fund protects you from future battery replacement costs after 8–10 years.",
+      "body": [
+        "የኤሌክትሪክ መኪና (EV) መንዳት በየወሩ ከፍተኛ የነዳጅ ወጪን እንደሚያድን ይታወቃል። ነገር ግን የ EV ባትሪ ለዘላለም እንደማይኖር መዘንጋት የለብንም። ከ 8 እስከ 10 ዓመታት (ወይም ከ 200,000–300,000 ኪ.ሜ) በኋላ የባትሪው አቅም ስለሚቀንስ (Degradation) መቀየር ወይም መጠገን ግድ ይሆናል።",
+        "1. The Reality of Battery Cost (ተጨባጭ እውነታው): የባትሪ ዋጋ በዓለም አቀፍ ደረጃ በየዓመቱ እየቀነሰ ቢሆንም፣ በሀገራችን የውጭ ምንዛሬ እና የማስመጫ ወጪ ምክንያት የሙሉ ባትሪ ቅያሪ ወደፊትም ቢሆን ከፍተኛ ገንዘብ የሚጠይቅ ኢንቨስትመንት ነው። ጊዜው ሲደርስ ባትሪው ስላለቀ ብቻ በድንገት ከፍተኛ ወጪ እንዳያስደነግጥዎ አስቀድሞ መዘጋጀት ብልህነት ነው።",
+        "2. The Smart Strategy: \"Battery Sinking Fund\" (ብልህ የቁጠባ ስልት): በየወሩ ከነዳጅ ከሚተርፍዎት ገንዘብ 20% ወይም 30% ለይተው በልዩ የቁጠባ ሒሳብ (Dedicated Battery Fund) ያስቀምጡ። በአንድ ዓመት ውስጥ ከነዳጅ 200,000+ ብር ቢያተርፉ፣ 50,000 ብር ብቻ በዓመት ለባትሪ ብለው ቢያስቀምጡ፣ በ 8 ዓመታት ውስጥ 400,000+ ብር የተጠራቀመ ገንዘብ ይኖረዎታል።",
+        "3. The Long-Term Peace of Mind (የረጅም ጊዜ እፎይታ): የባትሪው እድሜ በሚያበቃበት ወቅት ያለምንም የገንዘብ ጭንቀት አዲስ ባትሪ መቀየር ይችላሉ። ይህ የባትሪ መተኪያ ወጪ በሙሉ የተሸፈነው መኪናው በሰጠዎት የነዳጅ ቁጠባ ትርፍ ብቻ ነው።"
+      ],
+      "image": "/images/posts/ev-battery-cost-and-reality.webp",
+      "url": "https://www.linkedin.com/in/moges-negash-5a3453377/",
+      "date": "2026-12-06"
+    },
+    {
+      "platform": "LinkedIn",
+      "title": "How Regenerative Braking Recharges Your EV",
+      "summary": "Most electric vehicles use regenerative braking—turning the electric motor into a generator when you slow down to recover battery power and reduce brake wear.",
+      "body": [
+        "Most electric vehicles use regenerative braking, which actually recharges the battery while slowing the car down.",
+        "Here's how it works: When you brake, the electric motor acts as a generator. Kinetic energy is converted back into battery power, reducing wear on traditional brakes and improving efficiency.",
+        "Benefits for EV drivers: Longer battery range, less mechanical brake wear, and a smoother driving experience. Regenerative braking is one of the simple technologies that make EVs more efficient and cost-effective."
+      ],
+      "image": "/images/posts/regenerative-braking.webp",
+      "url": "https://www.linkedin.com/in/moges-negash-5a3453377/",
+      "date": "2026-12-07"
+    }
+  ],
+  "stats": {
+    "verified": true,
+    "items": [
+      { "key": "vehiclesSold", "value": "100+", "label": "Vehicles sold" },
+      { "key": "clientsAdvised", "value": "500+", "label": "Clients advised" },
+      { "key": "yearsInMarket", "value": "10+", "label": "Years in market" }
+    ]
+  },
+  "servicesVerified": true,
+  "consultancyUrl": "https://zayno.io/moges_motors_251610aaa",
+  "expert": {
+    "name": "Moges Negash",
+    "role": "Founder of Moges Motors",
+    "bio": "With nearly 20 years of experience in the automotive industry, my career has been built at the intersection of automotive engineering, sales leadership, and electric mobility. As the Founder of Moges Motors and Sales & Marketing Manager at Hallel Cars, I help individuals and businesses make informed vehicle purchasing decisions while promoting sustainable transportation solutions.",
+    "photo": "/images/moges-portrait.webp",
+    "background": [
+      "Nearly 20 years of experience in the automotive industry",
+      "Founder of Moges Motors",
+      "Sales & Marketing Manager at Hallel Cars",
+      "Expertise in automotive technology, EV and hybrid mobility, sales strategy, market development, and customer engagement"
+    ],
+    "opinions": [
+      "Through trusted advice, industry insight, and a customer-focused approach, I strive to make vehicle ownership smarter, easier, and future-ready."
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/moges-negash-5a3453377/"
+    ],
+    "publicFace": true
+  }
+}
