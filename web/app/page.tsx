@@ -22,8 +22,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { AnimatedStat } from "@/components/AnimatedStat";
 
 export const metadata = buildMetadata({
-  title: "EV Dealer & Car Advisor in Addis Ababa",
-  absoluteTitle: "EV Dealer & Car Advisor in Addis Ababa | Moges Motors",
+  title: "Moges Motors",
+  absoluteTitle: "Moges Motors",
   description:
     "Moges Motors is an EV specialist dealer and expert car advisor in Addis Ababa. Browse brand-new electric and hybrid vehicles.",
   path: "/",

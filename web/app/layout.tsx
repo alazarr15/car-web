@@ -24,7 +24,7 @@ const site = getSite();
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: {
-    default: `${site.name} | ${site.positioning}`,
+    default: site.name,
     template: `%s | ${site.name}`,
   },
   description: site.positioning,
