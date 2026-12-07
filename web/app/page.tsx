@@ -23,7 +23,7 @@ import { AnimatedStat } from "@/components/AnimatedStat";
 
 export const metadata = buildMetadata({
   title: "Moges Motors",
-  absoluteTitle: "Moges Motors",
+  absoluteTitle: "Moges Motors | EV Specialist and Expert Car Advisor in Addis Ababa",
   description:
     "Moges Motors is an EV specialist dealer and expert car advisor in Addis Ababa. Browse brand-new electric and hybrid vehicles.",
   path: "/",
