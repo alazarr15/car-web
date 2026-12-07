@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-primary: #ecff0d;
+  --color-primary-dark: #d9eb00;
+  --color-primary-light: #f4ff66;
+  --color-secondary: #0f766e;
+  --color-secondary-light: #14b8a6;
+  --color-surface: #f4f6f8;
+  --color-surface-border: #e2e8f0;
+  --color-dark: #0a0a0a;
+  --color-dark-card: #12161c;
+  --color-dark-border: #252b36;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 1280px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+@keyframes hero-drive-in {
+  0% {
+    opacity: 0;
+    transform: translateX(260px) scale(0.92);
+  }
+  75% {
+    opacity: 1;
+    transform: translateX(-10px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-hero-drive-in {
+  animation: hero-drive-in 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-drive-in {
+    animation: none;
+  }
+}

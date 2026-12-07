@@ -1,0 +1,37 @@
+[
+  {
+    "id": "consultancy-support",
+    "tags": ["buying", "ev", "home"],
+    "question": "Does Moges Motors offer car buying advisory in addition to vehicle sales?",
+    "answer": "Yes. Alongside our showroom inventory, Moges Motors provides car buying advisory to help individuals and businesses compare electric and hybrid models and make informed purchasing decisions.",
+    "verified": true
+  },
+  {
+    "id": "ev-models-available",
+    "tags": ["ev", "buying", "home"],
+    "question": "Which electric and hybrid models can I explore at Moges Motors?",
+    "answer": "Our lineup includes electric and hybrid vehicles from Volkswagen (ID.ERA 9X, ID.6 Crozz Pro, ID.4 Crozz Pro), BYD (Song Plus, Seagull, Leopard 03, Leopard 05, Leopard 07), and Toyota (bZ4X, Land Cruiser 300 Hybrid, Grand Highlander).",
+    "verified": true
+  },
+  {
+    "id": "advisory-contact",
+    "tags": ["ev", "buying", "home"],
+    "question": "How can I book an EV consultation in Addis Ababa?",
+    "answer": "Call +251 909 262 626 or +251 911 019 995, reach us on Telegram, or submit an inquiry on our Contact page to speak with our advisory team in Bole, Atlas, Addis Ababa.",
+    "verified": true
+  },
+  {
+    "id": "test-cycle-range",
+    "tags": ["ev"],
+    "question": "Why does real-world EV range in Addis Ababa differ from brochure figures?",
+    "answer": "[[VERIFY: test-cycle-range-explanation]]",
+    "verified": false
+  },
+  {
+    "id": "charging-home-vs-public",
+    "tags": ["charging", "ev"],
+    "question": "What should I check before charging an EV at home in Addis Ababa?",
+    "answer": "[[VERIFY: charging-home-vs-public]]",
+    "verified": false
+  }
+]
