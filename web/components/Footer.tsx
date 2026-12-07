@@ -19,13 +19,13 @@ export function Footer() {
 
   const quickLinks = [
     { title: "Home", href: "/" },
-    { title: "Cars for Sale", href: "/cars/" },
-    ...(isEvHubPublished() ? [{ title: "Electric Cars Guide", href: "/ev/" }] : []),
-    ...(site.servicesVerified ? [{ title: "Car Consultancy", href: "/consultancy/" }] : []),
-    { title: "About Moges Motors", href: "/about/" },
-    ...(site.expert.name ? [{ title: "Who is Moges", href: "/about/moges/" }] : []),
-    { title: "Socials & Reels", href: "/socials/" },
-    { title: "Contact Us", href: "/contact/" },
+    { title: "Cars", href: "/cars/" },
+    ...(isEvHubPublished() ? [{ title: "EV Guide", href: "/ev/" }] : []),
+    ...(site.servicesVerified ? [{ title: "Consultancy", href: "/consultancy/" }] : []),
+    { title: "About", href: "/about/" },
+    ...(site.expert.name ? [{ title: "Moges", href: "/about/moges/" }] : []),
+    { title: "Socials", href: "/socials/" },
+    { title: "Contact", href: "/contact/" },
   ];
 
   const socialItems = [
@@ -74,47 +74,21 @@ export function Footer() {
 
   return (
     <footer className="bg-dark text-white mt-auto border-t border-dark-border">
-      <div className="container py-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div className="space-y-4">
+      <div className="container py-8 md:py-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          {/* Brand */}
+          <div className="md:col-span-4 space-y-3">
             <Image
               src="/images/mogess.webp"
               alt={site.name}
               width={115}
               height={56}
-              className="h-14 w-auto object-contain"
+              className="h-11 w-auto object-contain"
             />
-            <p className="text-gray-400 text-sm leading-relaxed">{site.positioning}</p>
-            <div className="space-y-2">
-              <div className="flex items-center gap-3 text-sm text-gray-400">
-                <FaLocationArrow className="text-primary shrink-0" />
-                <span>
-                  {site.address.area}, {site.address.city}
-                </span>
-              </div>
-              {site.phones.map((phone) => (
-                <div key={phone.e164} className="flex items-center gap-3 text-sm text-gray-400">
-                  <FaMobileAlt className="text-primary shrink-0" />
-                  <TrackedLink
-                    href={`tel:${phone.e164}`}
-                    eventName="click_call"
-                    eventParams={{ location: "footer", phone: phone.e164 }}
-                    className="hover:text-primary transition-colors"
-                  >
-                    {phone.display}
-                  </TrackedLink>
-                </div>
-              ))}
-              {site.email ? (
-                <div className="flex items-center gap-3 text-sm text-gray-400">
-                  <FaEnvelope className="text-primary shrink-0" />
-                  <a href={`mailto:${site.email}`} className="hover:text-primary transition-colors">
-                    {site.email}
-                  </a>
-                </div>
-              ) : null}
-            </div>
-            <div className="flex gap-3 pt-2">
+            <p className="hidden md:block text-gray-400 text-sm leading-relaxed max-w-xs">
+              {site.positioning}
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1">
               {socialItems.map(({ icon, href, label, eventName }) => (
                 <TrackedLink
                   key={label}
@@ -124,7 +98,7 @@ export function Footer() {
                   ariaLabel={label}
                   eventName={eventName}
                   eventParams={{ location: "footer" }}
-                  className="w-9 h-9 rounded-full border border-dark-border hover:border-primary hover:text-primary flex items-center justify-center transition-all duration-200"
+                  className="w-8 h-8 rounded-full border border-dark-border hover:border-primary hover:text-primary flex items-center justify-center text-sm transition-colors"
                 >
                   {icon}
                 </TrackedLink>
@@ -132,18 +106,18 @@ export function Footer() {
             </div>
           </div>
 
-          <div>
-            <h2 className="text-base font-bold mb-5 text-white font-[family-name:var(--font-display)] tracking-wider">
-              QUICK LINKS
+          {/* Quick Links (compact 2-col on mobile & desktop) */}
+          <div className="md:col-span-4">
+            <h2 className="text-sm font-bold mb-3 text-white font-[family-name:var(--font-display)] tracking-wider uppercase">
+              Pages
             </h2>
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-primary text-sm transition-colors duration-200 flex items-center gap-2 group"
+                    className="text-gray-400 hover:text-primary text-sm transition-colors"
                   >
-                    <span className="w-4 h-px bg-gray-600 group-hover:bg-primary group-hover:w-6 transition-all duration-200" />
                     {link.title}
                   </Link>
                 </li>
@@ -151,33 +125,47 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-base font-bold mb-5 text-white font-[family-name:var(--font-display)] tracking-wider">
-              FIND US
+          {/* Compact Contact Info (no duplicate map iframe) */}
+          <div className="md:col-span-4 space-y-2.5">
+            <h2 className="text-sm font-bold mb-3 text-white font-[family-name:var(--font-display)] tracking-wider uppercase">
+              Showroom
             </h2>
-            <div className="rounded-xl overflow-hidden border border-dark-border h-44">
-              <iframe
-                src={`https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&hl=en&z=16&output=embed`}
-                title={`${site.name} Location`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full border-0"
-              />
-            </div>
             <a
               href={`https://maps.google.com/?q=${site.geo.lat},${site.geo.lng}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-2 text-xs text-primary hover:underline"
+              className="flex items-center gap-2.5 text-sm text-gray-400 hover:text-primary transition-colors"
             >
-              Open in Google Maps →
+              <FaLocationArrow className="text-primary shrink-0 text-xs" />
+              <span>
+                {site.address.area}, {site.address.city}
+              </span>
             </a>
+            <div className="flex items-center gap-2.5 text-sm text-gray-400">
+              <FaMobileAlt className="text-primary shrink-0 text-xs" />
+              <TrackedLink
+                href={`tel:${site.phones[0].e164}`}
+                eventName="click_call"
+                eventParams={{ location: "footer", phone: site.phones[0].e164 }}
+                className="hover:text-primary transition-colors"
+              >
+                {site.phones[0].display}
+              </TrackedLink>
+            </div>
+            {site.email ? (
+              <div className="flex items-center gap-2.5 text-sm text-gray-400">
+                <FaEnvelope className="text-primary shrink-0 text-xs" />
+                <a href={`mailto:${site.email}`} className="hover:text-primary transition-colors truncate">
+                  {site.email}
+                </a>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
 
       <div className="border-t border-dark-border">
-        <div className="container py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-gray-500">
+        <div className="container py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-500">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <p>{site.address.area}, {site.address.city}</p>
         </div>
