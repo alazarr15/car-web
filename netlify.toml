@@ -3,6 +3,9 @@
   command = "npm run build"
   publish = "out"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 [context.production.environment]
   NEXT_PUBLIC_ROBOTS = "index,follow"
 
