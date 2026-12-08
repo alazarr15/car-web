@@ -18,13 +18,28 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AuthorBox } from "@/components/AuthorBox";
 import { VerifyPlaceholder } from "@/components/VerifyPlaceholder";
 
+interface GuideSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+interface RangeEstimateRow {
+  model: string;
+  advertised: string;
+  estimated: string;
+}
+
 interface GuideContent {
   slug: string;
   status: GuideStatus;
   title: string;
   description: string;
+  answerFirst?: string;
   datePublished: string;
   dateModified: string;
+  sections?: GuideSection[];
+  rangeEstimates?: RangeEstimateRow[];
+  sources?: Array<{ label: string; url?: string }>;
   verifyTopics: string[];
   faqTags: string[];
   recommendedSlugs: string[];
@@ -33,13 +48,51 @@ interface GuideContent {
 const GUIDES_DATA: Record<string, GuideContent> = {
   "real-world-range-addis": {
     slug: "real-world-range-addis",
-    status: "draft",
+    status: "published",
     title: "What Is the Real-World Range of EVs in Addis Ababa?",
     description:
-      "Comparison of stocked electric vehicles and listed range figures at Moges Motors in Addis Ababa.",
-    datePublished: "2026-12-07",
-    dateModified: "2026-12-07",
-    verifyTopics: ["test-cycle-range-explanation", "real-world-range-addis-factors"],
+      "Compare official WLTP, NEDC, and CLTC EV ranges with 10–20% practical Addis Ababa estimates, local driver feedback, and regenerative braking findings.",
+    answerFirst:
+      "For preliminary planning in Addis Ababa, expect roughly a 10–20% reduction from manufacturer-advertised range figures (WLTP, NEDC, or CLTC) in typical mixed driving. Smooth driving and regenerative braking also play a major role—an Addis Ababa EV driving-cycle study (MDPI) found up to 10.8% range extension potential from improved regenerative-braking behaviour.",
+    datePublished: "2026-12-08",
+    dateModified: "2026-12-08",
+    sections: [
+      {
+        heading: "1. Official Stated Driving Ranges & Test Cycles",
+        paragraphs: [
+          "Manufacturer-advertised ranges vary by test cycle and variant: Volkswagen ID.4 is rated up to 531 km (WLTP, 77 kWh Pro Performance), Volkswagen ID.6 is listed at 436–588 km (NEDC, China-market specifications), BYD Song Plus EV up to 605 km (CLTC, variant-dependent), BYD Seagull at 305 km / 405 km (CLTC, Active / Fly), and Toyota bZ4X up to 516 km (WLTP, older European specification).",
+          "These are manufacturer-advertised figures rather than independently measured Addis Ababa ranges; exact figures depend on model year, battery, and trim.",
+        ],
+      },
+      {
+        heading: "2. Actual Addis Ababa Driver Feedback",
+        paragraphs: [
+          "Publicly shared local owner feedback in Addis Ababa highlights real-world considerations: one Addis-based BYD owner reported driving approximately 300 km on a full charge before recharging (exact model unspecified), while a 2025 BYD Seagull owner reported good city performance and comfortable driving on Addis roads without sharing a measured km figure.",
+          "Some local VW ID.4 owners have also noted concerns around charging availability and range planning. Because measured full-charge-to-low-battery logs for specific trims in Addis are still limited, treat the estimates below as preliminary planning guidance rather than guaranteed figures.",
+        ],
+      },
+      {
+        heading: "3. What Affects Range in Addis Ababa?",
+        paragraphs: [
+          "An Addis Ababa-specific EV driving-cycle study published via MDPI found that driving behaviour significantly affects energy consumption: aggressive acceleration increases energy use, while smooth driving and regenerative braking can extend range by up to 10.8%.",
+        ],
+      },
+    ],
+    rangeEstimates: [
+      { model: "VW ID.4 (531 km WLTP)", advertised: "531 km", estimated: "425–478 km" },
+      { model: "VW ID.6 (436–588 km NEDC)", advertised: "436–588 km", estimated: "Not reliably comparable" },
+      { model: "BYD Song Plus EV (605 km CLTC)", advertised: "605 km", estimated: "484–545 km" },
+      { model: "BYD Seagull Active (305 km CLTC)", advertised: "305 km", estimated: "244–275 km" },
+      { model: "BYD Seagull Fly (405 km CLTC)", advertised: "405 km", estimated: "324–365 km" },
+      { model: "Toyota bZ4X (516 km WLTP)", advertised: "516 km", estimated: "413–464 km" },
+    ],
+    sources: [
+      { label: "Volkswagen Official Specifications", url: "https://www.volkswagen.com/" },
+      { label: "BYD Ethiopia — BYD Seagull Specifications", url: "https://www.byd.com.et/vehicles/byd/seagull/" },
+      { label: "Toyota Europe Official Specifications", url: "https://www.toyota.eu/" },
+      { label: "Addis Ababa EV Driving-Cycle Study (MDPI) & local owner reports (Reddit, ethiopanorama.com, ethiopiaev.com)" },
+    ],
+    verifyTopics: [],
     faqTags: ["ev"],
     recommendedSlugs: [
       "2025-byd-song-plus",
@@ -172,28 +225,74 @@ export default async function EvGuidePage({
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-[family-name:var(--font-display)]">
               {guide.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 dark:text-gray-400">
               <AuthorBox />
               <span>•</span>
               <time dateTime={guide.dateModified}>Last updated: {guide.dateModified}</time>
             </div>
+            {guide.answerFirst ? (
+              <p className="text-base sm:text-lg leading-relaxed bg-surface dark:bg-dark-card border-l-4 border-primary p-5 rounded-r-xl">
+                {guide.answerFirst}
+              </p>
+            ) : null}
           </header>
 
-          {/* Verified research placeholders (dev-visible only) */}
-          <div className="flex flex-wrap gap-2">
-            {guide.verifyTopics.map((topic) => (
-              <VerifyPlaceholder key={topic} topic={topic} />
-            ))}
-          </div>
+          {guide.verifyTopics.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {guide.verifyTopics.map((topic) => (
+                <VerifyPlaceholder key={topic} topic={topic} />
+              ))}
+            </div>
+          ) : null}
 
-          {/* Comparison table from owner-provided vehicles.json */}
+          {guide.sections?.map((sec) => (
+            <section key={sec.heading} className="space-y-3">
+              <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
+                {sec.heading}
+              </h2>
+              {sec.paragraphs.map((p, idx) => (
+                <p key={idx} className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  {p}
+                </p>
+              ))}
+            </section>
+          ))}
+
+          {guide.rangeEstimates && guide.rangeEstimates.length > 0 ? (
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
+                Estimated Practical Range for Addis Ababa (10–20% Planning Reduction)
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-surface dark:bg-dark-card text-xs uppercase text-gray-600 dark:text-gray-400">
+                    <tr>
+                      <th className="py-3 px-4">Model</th>
+                      <th className="py-3 px-4">Advertised Range</th>
+                      <th className="py-3 px-4">Estimated Practical Range</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-border dark:divide-dark-border">
+                    {guide.rangeEstimates.map((row) => (
+                      <tr key={row.model}>
+                        <td className="py-3 px-4 font-semibold">{row.model}</td>
+                        <td className="py-3 px-4">{row.advertised}</td>
+                        <td className="py-3 px-4 font-medium">{row.estimated}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
+
           <section className="space-y-4">
             <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
               Models Referenced
             </h2>
             <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
               <table className="w-full text-left text-sm">
-                <thead className="bg-surface dark:bg-dark-card text-xs uppercase text-gray-500 dark:text-gray-400">
+                <thead className="bg-surface dark:bg-dark-card text-xs uppercase text-gray-600 dark:text-gray-400">
                   <tr>
                     <th className="py-3 px-4">Model</th>
                     <th className="py-3 px-4">Type</th>
@@ -201,7 +300,7 @@ export default async function EvGuidePage({
                     <th className="py-3 px-4">Price</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
+                <tbody className="divide-y divide-surface-border dark:divide-dark-border">
                   {recommended.map((v) => (
                     <tr key={v.slug}>
                       <td className="py-3 px-4 font-semibold">
@@ -243,6 +342,32 @@ export default async function EvGuidePage({
                   </details>
                 ))}
               </div>
+            </section>
+          ) : null}
+
+          {guide.sources && guide.sources.length > 0 ? (
+            <section className="pt-4 border-t border-surface-border dark:border-dark-border space-y-2">
+              <h2 className="text-lg font-bold font-[family-name:var(--font-display)]">
+                Sources
+              </h2>
+              <ul className="list-disc pl-5 text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                {guide.sources.map((src) => (
+                  <li key={src.label}>
+                    {src.url ? (
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-secondary dark:text-primary hover:underline"
+                      >
+                        {src.label}
+                      </a>
+                    ) : (
+                      src.label
+                    )}
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
 

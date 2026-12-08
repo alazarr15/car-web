@@ -118,9 +118,10 @@ export interface GuideMeta {
 export const GUIDES_META: GuideMeta[] = [
   {
     slug: "real-world-range-addis",
-    status: "draft",
+    status: "published",
     title: "What Is the Real-World Range of EVs in Addis Ababa?",
-    summary: "Comparison of stocked EV models and range figures.",
+    summary:
+      "Compare official WLTP, NEDC, and CLTC range figures against estimated 10–20% practical Addis Ababa driving expectations.",
   },
   {
     slug: "buying-guide-ethiopia",
