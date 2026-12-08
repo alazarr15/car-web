@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   title: "Moges Motors",
   absoluteTitle: "Moges Motors | EV Specialist and Expert Car Advisor",
   description:
-    "Moges Motors is an EV specialist dealer and expert car advisor in Addis Ababa. Browse brand-new electric and hybrid vehicles.",
+    "Moges Motors is an EV specialist dealer and expert car advisor in Bole, Atlas, Addis Ababa. Explore new BYD, Volkswagen, and Toyota electric and hybrid cars.",
   path: "/",
   image: "/images/hero-leopard.webp",
 });
@@ -162,7 +162,7 @@ export default function HomePage() {
               <h2 className="mt-2 text-4xl md:text-5xl font-extrabold font-[family-name:var(--font-display)]">
                 ELECTRIC &amp; HYBRID VEHICLES
               </h2>
-              <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-lg mx-auto text-sm">
+              <p className="mt-3 text-gray-600 dark:text-gray-400 max-w-lg mx-auto text-sm">
                 Brand-new electric and hybrid vehicles currently listed at Moges Motors.
               </p>
             </div>
@@ -278,9 +278,8 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {verifiedPoints.map((card) => (
-                <Link
+                <div
                   key={card.title}
-                  href={card.href}
                   className="group relative overflow-hidden bg-surface dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-secondary dark:hover:border-primary transition-all duration-300"
                 >
                   {/* Animated top volt accent bar */}
@@ -294,7 +293,7 @@ export default function HomePage() {
                       <div className="w-12 h-12 rounded-xl bg-white dark:bg-dark border border-surface-border dark:border-dark-border text-secondary dark:text-primary group-hover:bg-primary group-hover:text-black group-hover:border-primary group-hover:scale-110 flex items-center justify-center transition-all duration-300 shadow-xs">
                         {card.icon}
                       </div>
-                      <span className="text-xs font-extrabold tracking-widest text-gray-400 dark:text-gray-500 group-hover:text-secondary dark:group-hover:text-primary transition-colors">
+                      <span className="text-xs font-extrabold tracking-widest text-gray-600 dark:text-gray-400 group-hover:text-secondary dark:group-hover:text-primary transition-colors">
                         {card.num}
                       </span>
                     </div>
@@ -302,18 +301,21 @@ export default function HomePage() {
                     <h3 className="text-2xl font-bold mb-3 font-[family-name:var(--font-display)] group-hover:text-secondary dark:group-hover:text-primary transition-colors">
                       {card.title}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                    <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
                       {card.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-surface-border dark:border-dark-border flex items-center justify-between text-xs font-bold uppercase tracking-wider text-secondary dark:text-primary">
+                  <Link
+                    href={card.href}
+                    className="mt-6 pt-4 border-t border-surface-border dark:border-dark-border flex items-center justify-between text-xs font-bold uppercase tracking-wider text-secondary dark:text-primary hover:underline"
+                  >
                     <span>{card.cta}</span>
-                    <span className="transform group-hover:translate-x-1.5 transition-transform duration-300">
+                    <span className="transform group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true">
                       →
                     </span>
-                  </div>
-                </Link>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
@@ -367,7 +369,7 @@ export default function HomePage() {
               <h2 className="mt-2 text-4xl md:text-5xl font-extrabold font-[family-name:var(--font-display)]">
                 CONTACT US
               </h2>
-              <p className="mt-3 text-gray-500 dark:text-gray-400 max-w-md mx-auto text-sm">
+              <p className="mt-3 text-gray-600 dark:text-gray-400 max-w-md mx-auto text-sm">
                 Have a question or ready to buy? Reach out to us in {site.address.area}.
               </p>
             </div>
@@ -393,7 +395,7 @@ export default function HomePage() {
                           href={`tel:${phone.e164}`}
                           eventName="click_call"
                           eventParams={{ location: "home_contact", phone: phone.e164 }}
-                          className="text-sm text-gray-500 dark:text-gray-400 hover:text-primary transition-colors"
+                          className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
                         >
                           {phone.display}
                         </TrackedLink>
@@ -413,7 +415,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <div className="font-bold text-sm mb-1">Our Location</div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
                       {site.address.area}, {site.address.city}
                     </div>
                   </div>

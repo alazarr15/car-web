@@ -161,7 +161,7 @@ export default function MogesProfilePage() {
                     {bgIcons[idx % bgIcons.length]}
                   </div>
                   <div className="space-y-1">
-                    <div className="text-xs font-bold tracking-widest text-gray-400">
+                    <div className="text-xs font-bold tracking-widest text-gray-600">
                       0{idx + 1}
                     </div>
                     <p className="text-sm sm:text-base font-semibold text-gray-800 dark:text-gray-200 leading-snug">
@@ -189,7 +189,7 @@ export default function MogesProfilePage() {
                 </blockquote>
               ))}
               {expert.name ? (
-                <div className="pt-2 text-sm text-gray-400 font-semibold">
+                <div className="pt-2 text-sm text-gray-600 font-semibold">
                   — {expert.name}
                   {expert.role ? `, ${expert.role}` : ""}
                 </div>

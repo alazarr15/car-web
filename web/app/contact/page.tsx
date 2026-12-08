@@ -94,7 +94,7 @@ export default function ContactPage() {
                   {site.address.area}, {site.address.city}
                 </div>
                 {site.hours ? (
-                  <div className="text-xs text-gray-500 mt-1">Hours: {site.hours}</div>
+                  <div className="text-xs text-gray-600 mt-1">Hours: {site.hours}</div>
                 ) : null}
               </div>
             </div>

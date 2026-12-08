@@ -74,7 +74,7 @@ export function ContactForm({ vehicleSlug, vehicleLabel }: ContactFormProps) {
           </svg>
         </div>
         <h3 className="text-xl font-bold mb-2">Message Sent!</h3>
-        <p className="text-gray-500 dark:text-gray-400 text-sm">
+        <p className="text-gray-600 dark:text-gray-400 text-sm">
           We&apos;ll get back to you shortly.
         </p>
         <button

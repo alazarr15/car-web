@@ -142,7 +142,7 @@ export default function SocialsPage() {
                       <span>LinkedIn</span>
                     </span>
                     {post.date ? (
-                      <time dateTime={post.date} className="text-[11px] text-gray-500 dark:text-gray-400">
+                      <time dateTime={post.date} className="text-[11px] text-gray-600 dark:text-gray-400">
                         {post.date}
                       </time>
                     ) : null}
@@ -218,7 +218,7 @@ export default function SocialsPage() {
                   {card.icon}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  <div className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                     {card.platform}
                   </div>
                   <div className="text-base font-bold truncate group-hover:text-secondary dark:group-hover:text-primary transition-colors">
@@ -227,7 +227,7 @@ export default function SocialsPage() {
                 </div>
               </div>
               <span
-                className="text-lg font-bold text-gray-400 group-hover:text-secondary dark:group-hover:text-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
+                className="text-lg font-bold text-gray-600 group-hover:text-secondary dark:group-hover:text-primary group-hover:translate-x-1 transition-all duration-200 shrink-0"
                 aria-hidden="true"
               >
                 →

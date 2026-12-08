@@ -88,7 +88,7 @@ export default function AboutPage() {
                 <div className="text-4xl font-extrabold text-black dark:text-primary font-[family-name:var(--font-display)]">
                   <AnimatedStat value={stat.value} />
                 </div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mt-1.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mt-1.5">
                   {stat.label}
                 </div>
               </div>
@@ -115,11 +115,11 @@ export default function AboutPage() {
                 <FaBuilding />
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                   Business Name
                 </dt>
                 <dd className="text-lg font-bold mt-1">{site.name}</dd>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
                   New EV &amp; Hybrid Dealer
                 </p>
               </div>
@@ -130,7 +130,7 @@ export default function AboutPage() {
                 <FaLocationDot />
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                   Showroom Location
                 </dt>
                 <dd className="text-lg font-bold mt-1">
@@ -152,7 +152,7 @@ export default function AboutPage() {
                 <MdElectricBolt />
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                   Brands Listed
                 </dt>
                 <dd className="text-base font-bold mt-1 leading-snug">
@@ -172,7 +172,7 @@ export default function AboutPage() {
                 <FaPhone />
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400">
                   Direct Lines
                 </dt>
                 <dd className="mt-1.5 flex flex-col gap-1.5">

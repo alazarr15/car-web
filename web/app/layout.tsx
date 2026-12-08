@@ -43,9 +43,15 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${barlowCondensed.variable} bg-white dark:bg-dark text-black dark:text-white antialiased min-h-screen flex flex-col pt-16 md:pt-20 overflow-x-hidden`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-primary focus:text-black focus:font-bold focus:px-4 focus:py-2 focus:rounded-full focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <GoogleAnalytics />
         <Navbar />
-        <div className="flex-1">{children}</div>
+        <div id="main-content" className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>

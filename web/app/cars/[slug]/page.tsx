@@ -146,11 +146,11 @@ export default async function VehicleDetailPage({
             </p>
 
             <div className="bg-surface dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-xl p-5">
-              <div className="text-xs text-gray-400 uppercase tracking-wider">Listed Price</div>
+              <div className="text-xs text-gray-600 uppercase tracking-wider">Listed Price</div>
               <div className="text-3xl font-extrabold text-secondary dark:text-primary mt-1">
                 {formatETB(vehicle.priceETB)}
               </div>
-              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
                 {vehicle.priceConfirmedOn
                   ? `Price last confirmed: ${vehicle.priceConfirmedOn}`
                   : "Contact us to confirm current price and availability."}
@@ -193,7 +193,7 @@ export default async function VehicleDetailPage({
               <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                 {specRows.map((row) => (
                   <tr key={row.label} className="bg-white dark:bg-dark-card">
-                    <th className="py-3.5 px-5 font-semibold text-gray-500 dark:text-gray-400 w-1/3">
+                    <th className="py-3.5 px-5 font-semibold text-gray-600 dark:text-gray-400 w-1/3">
                       {row.label}
                     </th>
                     <td className="py-3.5 px-5 font-medium">{row.value}</td>

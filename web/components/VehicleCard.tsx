@@ -64,7 +64,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             eventParams={{ vehicle_slug: vehicle.slug }}
             className="bg-primary hover:bg-primary-dark text-black text-sm font-bold px-7 py-2.5 rounded-full transition-all duration-200 whitespace-nowrap"
           >
-            View Details
+            Explore {vehicle.model}
           </TrackedLink>
         </div>
       </div>
