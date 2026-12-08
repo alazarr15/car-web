@@ -131,9 +131,10 @@ export const GUIDES_META: GuideMeta[] = [
   },
   {
     slug: "charging-addis",
-    status: "draft",
+    status: "published",
     title: "How to Charge an EV in Addis Ababa",
-    summary: "Charging standards and home/public charging notes.",
+    summary:
+      "Home wallbox vs. portable charging, GB/T vs. CCS2 connector differences, and verified public charging stations in Addis Ababa.",
   },
   {
     slug: "ev-vs-hybrid-vs-petrol",

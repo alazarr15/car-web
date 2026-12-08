@@ -23,10 +23,10 @@ interface GuideSection {
   paragraphs: string[];
 }
 
-interface RangeEstimateRow {
-  model: string;
-  advertised: string;
-  estimated: string;
+interface GuideTable {
+  heading: string;
+  headers: string[];
+  rows: string[][];
 }
 
 interface GuideContent {
@@ -38,7 +38,7 @@ interface GuideContent {
   datePublished: string;
   dateModified: string;
   sections?: GuideSection[];
-  rangeEstimates?: RangeEstimateRow[];
+  customTable?: GuideTable;
   sources?: Array<{ label: string; url?: string }>;
   verifyTopics: string[];
   faqTags: string[];
@@ -78,14 +78,18 @@ const GUIDES_DATA: Record<string, GuideContent> = {
         ],
       },
     ],
-    rangeEstimates: [
-      { model: "VW ID.4 (531 km WLTP)", advertised: "531 km", estimated: "425–478 km" },
-      { model: "VW ID.6 (436–588 km NEDC)", advertised: "436–588 km", estimated: "Not reliably comparable" },
-      { model: "BYD Song Plus EV (605 km CLTC)", advertised: "605 km", estimated: "484–545 km" },
-      { model: "BYD Seagull Active (305 km CLTC)", advertised: "305 km", estimated: "244–275 km" },
-      { model: "BYD Seagull Fly (405 km CLTC)", advertised: "405 km", estimated: "324–365 km" },
-      { model: "Toyota bZ4X (516 km WLTP)", advertised: "516 km", estimated: "413–464 km" },
-    ],
+    customTable: {
+      heading: "Estimated Practical Range for Addis Ababa (10–20% Planning Reduction)",
+      headers: ["Model", "Advertised Range", "Estimated Practical Range"],
+      rows: [
+        ["VW ID.4 (531 km WLTP)", "531 km", "425–478 km"],
+        ["VW ID.6 (436–588 km NEDC)", "436–588 km", "Not reliably comparable"],
+        ["BYD Song Plus EV (605 km CLTC)", "605 km", "484–545 km"],
+        ["BYD Seagull Active (305 km CLTC)", "305 km", "244–275 km"],
+        ["BYD Seagull Fly (405 km CLTC)", "405 km", "324–365 km"],
+        ["Toyota bZ4X (516 km WLTP)", "516 km", "413–464 km"],
+      ],
+    },
     sources: [
       { label: "Volkswagen Official Specifications", url: "https://www.volkswagen.com/" },
       { label: "BYD Ethiopia — BYD Seagull Specifications", url: "https://www.byd.com.et/vehicles/byd/seagull/" },
@@ -118,13 +122,61 @@ const GUIDES_DATA: Record<string, GuideContent> = {
   },
   "charging-addis": {
     slug: "charging-addis",
-    status: "draft",
+    status: "published",
     title: "How to Charge an EV in Addis Ababa",
     description:
-      "EV charging information and vehicle listings from Moges Motors in Addis Ababa.",
-    datePublished: "2026-12-07",
-    dateModified: "2026-12-07",
-    verifyTopics: ["home-charging-addis", "public-charging-addis", "charging-port-standards"],
+      "Practical EV charging guide for Addis Ababa: Mode 3 home wallbox vs. portable chargers, GB/T vs. CCS2 connector differences, and verified public stations.",
+    answerFirst:
+      "For regular home charging in Addis Ababa, a dedicated Mode 3 AC wallbox installed by a qualified electrician is preferable to ordinary outlets, while verified public networks—including CORE (Kazanchis), Ethio telecom (teleEV), and Eazy Power—offer AC and DC top-ups. Always verify whether your imported vehicle uses GB/T or Type 2/CCS2 before purchasing a charger or adapter.",
+    datePublished: "2026-12-08",
+    dateModified: "2026-12-08",
+    sections: [
+      {
+        heading: "1. Home Charging: Dedicated Wallbox vs. Portable Charger",
+        paragraphs: [
+          "Ethiopia's E-Mobility Strategy (motl.gov.et) recognizes Mode 2 portable charging and Mode 3 dedicated wallbox charging. A dedicated Mode 3 AC wallbox provides a controlled, purpose-built connection for overnight home charging, whereas a portable AC charger is best suited for occasional use on a verified outlet and circuit.",
+          "Before charging regularly at home, have a qualified electrician inspect wiring, circuit capacity, breaker protection, and proper protective earth/ground connection, and avoid ordinary extension cables or improvised connections.",
+        ],
+      },
+      {
+        heading: "2. Charging Connectors: GB/T vs. CCS2",
+        paragraphs: [
+          "GB/T and CCS2 are physically different charging systems—a China-market GB/T vehicle cannot plug directly into a CCS2 connector without a compatible, properly rated adapter or matching charging hardware.",
+          "For DC fast charging, adapters must support both the required electrical ratings and station communication, and not every adapter works at every station. Always inspect the physical charging inlet and confirm the VIN-specific specification before selecting an adapter.",
+        ],
+      },
+      {
+        heading: "3. Public Charging Stations in Addis Ababa",
+        paragraphs: [
+          "Verified public charging options in Addis Ababa include CORE Charging Station (Kazanchis / Setoch Adebabay, listed as offering AC and DC charging with 24-hour access), Ethio telecom Charging Station (teleEV network, supporting QR-code activation and Telebirr payments), and Eazy Power locations at Hyatt Regency (Meskel Square, 4 AC points listed), OLA Energy at Dembel (2 AC points listed), and TotalEnergies Bole (2 DC fast-charging points listed).",
+          "Always confirm connector compatibility, live availability, and pricing with the station operator before travelling, as a listed public station does not guarantee compatibility with every imported vehicle.",
+        ],
+      },
+      {
+        heading: "4. Practical Daily Charging Habits",
+        paragraphs: [
+          "Use overnight AC charging for routine commuting and save DC fast charging for longer trips or quicker top-ups. When travelling, plan compatible public charging stops in advance and verify connector type, power rating, and payment methods before arrival.",
+        ],
+      },
+    ],
+    customTable: {
+      heading: "Connector Standards by Market Version",
+      headers: ["Vehicle", "China-Market Version", "European-Market Version"],
+      rows: [
+        ["BYD Song Plus EV", "GB/T AC + DC", "Type 2 AC / CCS2 DC"],
+        ["BYD Seagull", "GB/T AC + DC", "Type 2 AC / CCS2 DC"],
+        ["VW ID.4", "GB/T", "Type 2 AC / CCS2 DC"],
+        ["VW ID.6", "GB/T", "No equivalent European ID.6 spec to assume"],
+        ["Toyota bZ4X", "Verify exact China-market vehicle", "Type 2 AC / CCS2 DC"],
+      ],
+    },
+    sources: [
+      { label: "Ministry of Transport and Logistics — Ethiopia E-Mobility Strategy", url: "https://www.motl.gov.et/" },
+      { label: "Shega — Ethio telecom teleEV Charging Network", url: "https://shega.co/" },
+      { label: "BYD Seagull manual, Volkswagen charging documentation, and Toyota European specifications" },
+      { label: "Eazy Power, CORE Charging Station, and PlugShare listings" },
+    ],
+    verifyTopics: [],
     faqTags: ["charging", "ev"],
     recommendedSlugs: [
       "2025-byd-seagull",
@@ -258,26 +310,33 @@ export default async function EvGuidePage({
             </section>
           ))}
 
-          {guide.rangeEstimates && guide.rangeEstimates.length > 0 ? (
+          {guide.customTable && guide.customTable.rows.length > 0 ? (
             <section className="space-y-4">
               <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
-                Estimated Practical Range for Addis Ababa (10–20% Planning Reduction)
+                {guide.customTable.heading}
               </h2>
               <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-surface dark:bg-dark-card text-xs uppercase text-gray-600 dark:text-gray-400">
                     <tr>
-                      <th className="py-3 px-4">Model</th>
-                      <th className="py-3 px-4">Advertised Range</th>
-                      <th className="py-3 px-4">Estimated Practical Range</th>
+                      {guide.customTable.headers.map((h) => (
+                        <th key={h} className="py-3 px-4">
+                          {h}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-border dark:divide-dark-border">
-                    {guide.rangeEstimates.map((row) => (
-                      <tr key={row.model}>
-                        <td className="py-3 px-4 font-semibold">{row.model}</td>
-                        <td className="py-3 px-4">{row.advertised}</td>
-                        <td className="py-3 px-4 font-medium">{row.estimated}</td>
+                    {guide.customTable.rows.map((row, idx) => (
+                      <tr key={idx}>
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`py-3 px-4 ${cIdx === 0 ? "font-semibold" : ""}`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>

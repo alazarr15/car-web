@@ -31,7 +31,7 @@
     "id": "charging-home-vs-public",
     "tags": ["charging", "ev"],
     "question": "What should I check before charging an EV at home in Addis Ababa?",
-    "answer": "[[VERIFY: charging-home-vs-public]]",
-    "verified": false
+    "answer": "Confirm whether your vehicle uses GB/T or Type 2/CCS2, match the charger to your onboard capacity, and have a qualified electrician inspect wiring, breaker protection, and proper grounding before installing a dedicated Mode 3 wallbox.",
+    "verified": true
   }
 ]
