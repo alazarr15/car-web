@@ -24,9 +24,14 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/vw_id_era_9x.webp"],
+    "images": [
+      "/images/vehicles/vw_id_era_9x.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["ev", "buying"],
+    "faqTags": [
+      "ev",
+      "buying"
+    ],
     "guideSlug": "real-world-range-addis",
     "verified": false
   },
@@ -55,9 +60,13 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/leopard_05.webp"],
+    "images": [
+      "/images/vehicles/leopard_05.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["buying"],
+    "faqTags": [
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   },
@@ -86,9 +95,13 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/leopard_07.webp"],
+    "images": [
+      "/images/vehicles/leopard_07.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["buying"],
+    "faqTags": [
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   },
@@ -117,9 +130,13 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/land_cruiser_300_hybrid.webp"],
+    "images": [
+      "/images/vehicles/land_cruiser_300_hybrid.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["buying"],
+    "faqTags": [
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   },
@@ -135,7 +152,7 @@
     "seats": 6,
     "transmission": "Automatic",
     "fuelType": "electric",
-    "priceETB": 8000000,
+    "priceETB": null,
     "priceConfirmedOn": null,
     "rangeKm": 565,
     "rangeTestCycle": null,
@@ -148,9 +165,15 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/id6.webp"],
+    "images": [
+      "/images/vehicles/id6.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["ev", "charging", "buying"],
+    "faqTags": [
+      "ev",
+      "charging",
+      "buying"
+    ],
     "guideSlug": "real-world-range-addis",
     "verified": false
   },
@@ -179,9 +202,13 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/suzuki_dzire.webp"],
+    "images": [
+      "/images/vehicles/suzuki_dzire.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["buying"],
+    "faqTags": [
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   },
@@ -210,9 +237,13 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/grand_highlander.webp"],
+    "images": [
+      "/images/vehicles/grand_highlander.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["buying"],
+    "faqTags": [
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   },
@@ -228,7 +259,7 @@
     "seats": 5,
     "transmission": "Automatic",
     "fuelType": "electric",
-    "priceETB": 8500000,
+    "priceETB": null,
     "priceConfirmedOn": null,
     "rangeKm": 605,
     "rangeTestCycle": "CLTC",
@@ -241,9 +272,15 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/song_plus.webp"],
+    "images": [
+      "/images/vehicles/song_plus.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["ev", "charging", "buying"],
+    "faqTags": [
+      "ev",
+      "charging",
+      "buying"
+    ],
     "guideSlug": "real-world-range-addis",
     "verified": false
   },
@@ -259,7 +296,7 @@
     "seats": 5,
     "transmission": "Automatic",
     "fuelType": "electric",
-    "priceETB": 3600000,
+    "priceETB": null,
     "priceConfirmedOn": null,
     "rangeKm": 405,
     "rangeTestCycle": "CLTC",
@@ -272,9 +309,15 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/seagull.webp"],
+    "images": [
+      "/images/vehicles/seagull.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["ev", "charging", "buying"],
+    "faqTags": [
+      "ev",
+      "charging",
+      "buying"
+    ],
     "guideSlug": "charging-addis",
     "verified": false
   },
@@ -290,7 +333,7 @@
     "seats": 5,
     "transmission": "Automatic",
     "fuelType": "electric",
-    "priceETB": 6800000,
+    "priceETB": null,
     "priceConfirmedOn": null,
     "rangeKm": 550,
     "rangeTestCycle": null,
@@ -303,9 +346,15 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/bz4x.webp"],
+    "images": [
+      "/images/vehicles/bz4x.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["ev", "charging", "buying"],
+    "faqTags": [
+      "ev",
+      "charging",
+      "buying"
+    ],
     "guideSlug": "buying-guide-ethiopia",
     "verified": false
   },
@@ -321,7 +370,7 @@
     "seats": 5,
     "transmission": "Automatic",
     "fuelType": "electric",
-    "priceETB": 6900000,
+    "priceETB": null,
     "priceConfirmedOn": null,
     "rangeKm": 565,
     "rangeTestCycle": null,
@@ -334,9 +383,15 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/id4.webp"],
+    "images": [
+      "/images/vehicles/id4.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["ev", "charging", "buying"],
+    "faqTags": [
+      "ev",
+      "charging",
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   },
@@ -352,7 +407,7 @@
     "seats": 5,
     "transmission": "Automatic",
     "fuelType": "hybrid",
-    "priceETB": 8900000,
+    "priceETB": null,
     "priceConfirmedOn": null,
     "rangeKm": null,
     "rangeTestCycle": null,
@@ -365,9 +420,13 @@
     "deliveryCondition": null,
     "color": null,
     "vin": null,
-    "images": ["/images/vehicles/leopard.webp"],
+    "images": [
+      "/images/vehicles/leopard.webp"
+    ],
     "expertNote": null,
-    "faqTags": ["buying"],
+    "faqTags": [
+      "buying"
+    ],
     "guideSlug": "ev-vs-hybrid-vs-petrol",
     "verified": false
   }
