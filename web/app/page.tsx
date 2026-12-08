@@ -171,7 +171,53 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. Consultancy Teaser */}
+        {/* 4. Founder Profile */}
+        {site.expert.name ? (
+          <section className="py-14 sm:py-16 bg-surface dark:bg-dark-card border-y border-surface-border dark:border-dark-border">
+            <div className="container max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {site.expert.photo ? (
+                <div className="md:col-span-5">
+                  <div className="relative rounded-2xl overflow-hidden border border-surface-border dark:border-dark-border aspect-[3/2]">
+                    <Image
+                      src={site.expert.photo}
+                      alt={`${site.expert.name}${site.expert.role ? ` — ${site.expert.role}` : ""}`}
+                      width={1024}
+                      height={682}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              ) : null}
+              <div className={site.expert.photo ? "md:col-span-7 space-y-3" : "md:col-span-12 space-y-3"}>
+                <span className="text-secondary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase">
+                  Founder profile
+                </span>
+                <h2 className="text-3xl md:text-4xl font-extrabold font-[family-name:var(--font-display)]">
+                  Meet <span className="text-secondary dark:text-primary">{site.expert.name}</span>
+                </h2>
+                {site.expert.role ? (
+                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                    {site.expert.role}
+                  </p>
+                ) : null}
+                {site.expert.bio ? (
+                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-7">
+                    {site.expert.bio}
+                  </p>
+                ) : null}
+                <Link
+                  href="/about/moges/"
+                  className="inline-flex items-center gap-2 bg-primary text-black font-bold px-5 py-3 rounded-full text-sm transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                >
+                  Read Moges&apos;s full profile
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {/* 5. Consultancy Teaser */}
         <section className="bg-primary py-14 text-black">
           <div className="container flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
@@ -199,70 +245,6 @@ export default function HomePage() {
             )}
           </div>
         </section>
-
-        {/* 5. EV Knowledge Cards (only published guides) */}
-        {publishedGuides.length > 0 ? (
-          <section className="py-16 dark:bg-dark-card bg-gray-50">
-            <div className="container space-y-8">
-              <h2 className="text-3xl md:text-4xl font-extrabold font-[family-name:var(--font-display)]">
-                EV Guides for Ethiopia
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {publishedGuides.map((g) => (
-                  <Link
-                    key={g.slug}
-                    href={`/ev/${g.slug}/`}
-                    className="bg-white dark:bg-dark border border-surface-border dark:border-dark-border rounded-2xl p-6 hover:border-primary transition-colors"
-                  >
-                    <h3 className="text-xl font-bold font-[family-name:var(--font-display)]">
-                      {g.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">{g.summary}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : null}
-
-        {/* "Who is Moges" side-by-side teaser */}
-        {site.expert.name ? (
-          <section className="py-16 dark:bg-dark-card bg-gray-50 border-b border-surface-border dark:border-dark-border">
-            <div className="container max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              {site.expert.photo ? (
-                <div className="md:col-span-5">
-                  <div className="relative rounded-2xl overflow-hidden border border-surface-border dark:border-dark-border shadow-md aspect-[3/2]">
-                    <Image
-                      src={site.expert.photo}
-                      alt={`${site.expert.name}${site.expert.role ? ` — ${site.expert.role}` : ""}`}
-                      width={1024}
-                      height={682}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-              ) : null}
-              <div className={site.expert.photo ? "md:col-span-7 space-y-3" : "md:col-span-12 space-y-3"}>
-                <h2 className="text-3xl md:text-4xl font-extrabold font-[family-name:var(--font-display)]">
-                  Who is <span className="text-secondary dark:text-primary">{site.expert.name}</span>
-                </h2>
-                {site.expert.role ? (
-                  <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                    {site.expert.role}
-                  </p>
-                ) : null}
-                {site.expert.bio ? (
-                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                    {site.expert.bio}
-                  </p>
-                ) : null}
-                <Link href="/about/moges/" className="inline-block text-sm text-secondary dark:text-primary font-semibold hover:underline pt-1">
-                  Read full profile →
-                </Link>
-              </div>
-            </div>
-          </section>
-        ) : null}
 
         {/* 6. Why Us (verified points only) */}
         <section className="py-20 dark:bg-dark bg-white">
@@ -321,7 +303,73 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. Home FAQ (EV & advisory focused) */}
+        {/* 7. EV Guides (published guides only) */}
+        {publishedGuides.length > 0 ? (
+          <section className="py-16 sm:py-20 bg-gray-50 dark:bg-dark-card">
+            <div className="container space-y-8">
+              <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div className="max-w-2xl space-y-2">
+                  <span className="text-secondary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase">
+                    EV Knowledge
+                  </span>
+                  <h2 className="text-3xl md:text-4xl font-extrabold font-[family-name:var(--font-display)]">
+                    EV Guides for Ethiopia
+                  </h2>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Clear, practical guidance on electric vehicles and ownership in Ethiopia.
+                  </p>
+                </div>
+                <Link
+                  href="/ev/"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-secondary dark:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                >
+                  View all guides
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </header>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {publishedGuides.map((g) => (
+                  <article key={g.slug}>
+                    <Link
+                      href={`/ev/${g.slug}/`}
+                      className="group flex h-full flex-col rounded-2xl border border-surface-border dark:border-dark-border bg-white dark:bg-dark p-6 sm:p-7 transition-all hover:-translate-y-0.5 hover:border-secondary dark:hover:border-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                    >
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-gray-500 dark:text-gray-400">
+                          EV Guide
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-surface-border dark:border-dark-border text-secondary dark:text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-black"
+                        >
+                          ↗
+                        </span>
+                      </div>
+                      <h3 className="mt-5 text-xl sm:text-2xl font-bold leading-snug font-[family-name:var(--font-display)]">
+                        {g.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        {g.summary}
+                      </p>
+                      <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-secondary dark:text-primary">
+                        Read guide
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform group-hover:translate-x-1"
+                        >
+                          →
+                        </span>
+                      </span>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {/* 8. Home FAQ (EV & advisory focused) */}
         {homeFaqs.length > 0 ? (
           <section className="py-20 dark:bg-dark-card bg-surface border-t border-surface-border dark:border-dark-border">
             <div className="container max-w-3xl space-y-8">

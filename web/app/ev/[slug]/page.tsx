@@ -269,23 +269,52 @@ export default async function EvGuidePage({
   return (
     <>
       <JsonLd data={schemas} />
-      <main className="container py-14 max-w-4xl space-y-10">
+      <main className="container py-10 md:py-14">
         <Breadcrumbs items={breadcrumbItems} />
 
-        <article className="space-y-8">
-          <header className="space-y-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-[family-name:var(--font-display)]">
-              {guide.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-600 dark:text-gray-400">
-              <AuthorBox />
-              <span>•</span>
-              <time dateTime={guide.dateModified}>Last updated: {guide.dateModified}</time>
+        <article className="mx-auto max-w-4xl space-y-12">
+          <header className="space-y-6 border-b border-surface-border dark:border-dark-border pb-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href={isEvHubPublished() ? "/ev/" : "/"}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-secondary dark:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+              >
+                <span aria-hidden="true">←</span>
+                {isEvHubPublished() ? "All EV guides" : "Home"}
+              </Link>
+              <span className="rounded-full bg-surface dark:bg-dark-card px-3 py-1 text-[11px] font-bold tracking-[0.16em] uppercase text-gray-600 dark:text-gray-400">
+                EV guide · Ethiopia
+              </span>
             </div>
-            {guide.answerFirst ? (
-              <p className="text-base sm:text-lg leading-relaxed bg-surface dark:bg-dark-card border-l-4 border-primary p-5 rounded-r-xl">
-                {guide.answerFirst}
+
+            <div className="max-w-3xl space-y-4">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight font-[family-name:var(--font-display)]">
+                {guide.title}
+              </h1>
+              <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+                {guide.description}
               </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-sm text-gray-600 dark:text-gray-400">
+              <AuthorBox />
+              <time dateTime={guide.dateModified}>
+                <span className="font-semibold text-gray-800 dark:text-gray-200">
+                  Updated:
+                </span>{" "}
+                {guide.dateModified}
+              </time>
+            </div>
+
+            {guide.answerFirst ? (
+              <aside className="max-w-3xl rounded-2xl border border-primary/40 bg-primary/10 p-5 sm:p-6">
+                <p className="text-xs font-bold tracking-[0.16em] uppercase text-secondary dark:text-primary">
+                  Quick answer
+                </p>
+                <p className="mt-2 text-sm sm:text-base leading-relaxed text-gray-800 dark:text-gray-200">
+                  {guide.answerFirst}
+                </p>
+              </aside>
             ) : null}
           </header>
 
@@ -297,150 +326,209 @@ export default async function EvGuidePage({
             </div>
           ) : null}
 
-          {guide.sections?.map((sec) => (
-            <section key={sec.heading} className="space-y-3">
-              <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
-                {sec.heading}
-              </h2>
-              {sec.paragraphs.map((p, idx) => (
-                <p key={idx} className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {p}
-                </p>
-              ))}
-            </section>
-          ))}
+          <div className="space-y-12">
+            {guide.sections?.map((sec) => (
+              <section key={sec.heading} className="max-w-3xl space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-bold leading-snug font-[family-name:var(--font-display)]">
+                  {sec.heading}
+                </h2>
+                <div className="space-y-4">
+                  {sec.paragraphs.map((p, idx) => (
+                    <p key={idx} className="text-gray-700 dark:text-gray-300 leading-7">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </section>
+            ))}
 
-          {guide.customTable && guide.customTable.rows.length > 0 ? (
-            <section className="space-y-4">
-              <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
-                {guide.customTable.heading}
-              </h2>
-              <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-surface dark:bg-dark-card text-xs uppercase text-gray-600 dark:text-gray-400">
-                    <tr>
-                      {guide.customTable.headers.map((h) => (
-                        <th key={h} className="py-3 px-4">
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-surface-border dark:divide-dark-border">
-                    {guide.customTable.rows.map((row, idx) => (
-                      <tr key={idx}>
-                        {row.map((cell, cIdx) => (
-                          <td
-                            key={cIdx}
-                            className={`py-3 px-4 ${cIdx === 0 ? "font-semibold" : ""}`}
-                          >
-                            {cell}
-                          </td>
+            {guide.customTable && guide.customTable.rows.length > 0 ? (
+              <section className="space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-bold leading-snug font-[family-name:var(--font-display)]">
+                  {guide.customTable.heading}
+                </h2>
+                <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
+                  <table className="w-full min-w-[36rem] text-left text-sm">
+                    <thead className="bg-surface dark:bg-dark-card text-xs uppercase tracking-wide text-gray-600 dark:text-gray-400">
+                      <tr>
+                        {guide.customTable.headers.map((h) => (
+                          <th key={h} scope="col" className="px-4 py-3.5 font-semibold">
+                            {h}
+                          </th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          ) : null}
+                    </thead>
+                    <tbody className="divide-y divide-surface-border dark:divide-dark-border">
+                      {guide.customTable.rows.map((row, idx) => (
+                        <tr
+                          key={idx}
+                          className="even:bg-surface/60 dark:even:bg-dark-card/60"
+                        >
+                          {row.map((cell, cIdx) =>
+                            cIdx === 0 ? (
+                              <th
+                                key={cIdx}
+                                scope="row"
+                                className="px-4 py-3.5 text-left font-semibold"
+                              >
+                                {cell}
+                              </th>
+                            ) : (
+                              <td key={cIdx} className="px-4 py-3.5">
+                                {cell}
+                              </td>
+                            )
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ) : null}
 
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
-              Models Referenced
-            </h2>
-            <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-surface dark:bg-dark-card text-xs uppercase text-gray-600 dark:text-gray-400">
-                  <tr>
-                    <th className="py-3 px-4">Model</th>
-                    <th className="py-3 px-4">Type</th>
-                    <th className="py-3 px-4">Listed Range</th>
-                    <th className="py-3 px-4">Price</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-surface-border dark:divide-dark-border">
-                  {recommended.map((v) => (
-                    <tr key={v.slug}>
-                      <td className="py-3 px-4 font-semibold">
-                        <Link href={`/cars/${v.slug}/`} className="text-secondary dark:text-primary hover:underline">
-                          {v.year} {v.brand} {v.model}
-                        </Link>
-                      </td>
-                      <td className="py-3 px-4 capitalize">{v.fuelType}</td>
-                      <td className="py-3 px-4">
-                        {v.rangeKm
-                          ? `${v.rangeKm} km${v.rangeTestCycle ? ` (${v.rangeTestCycle})` : ""}`
-                          : "Contact us"}
-                      </td>
-                      <td className="py-3 px-4">{formatETB(v.priceETB)}</td>
-                    </tr>
+            {recommended.length > 0 ? (
+              <section className="space-y-4">
+                <div className="space-y-2">
+                  <span className="text-secondary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase">
+                    Explore vehicles
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold leading-snug font-[family-name:var(--font-display)]">
+                    Models referenced
+                  </h2>
+                </div>
+                <div className="overflow-x-auto rounded-2xl border border-surface-border dark:border-dark-border">
+                  <table className="w-full min-w-[38rem] text-left text-sm">
+                    <thead className="bg-surface dark:bg-dark-card text-xs uppercase tracking-wide text-gray-600 dark:text-gray-400">
+                      <tr>
+                        <th scope="col" className="px-4 py-3.5 font-semibold">Model</th>
+                        <th scope="col" className="px-4 py-3.5 font-semibold">Type</th>
+                        <th scope="col" className="px-4 py-3.5 font-semibold">Listed Range</th>
+                        <th scope="col" className="px-4 py-3.5 font-semibold">Price</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-surface-border dark:divide-dark-border">
+                      {recommended.map((v) => (
+                        <tr
+                          key={v.slug}
+                          className="even:bg-surface/60 dark:even:bg-dark-card/60"
+                        >
+                          <th scope="row" className="px-4 py-3.5 text-left font-semibold">
+                            <Link
+                              href={`/cars/${v.slug}/`}
+                              className="text-secondary dark:text-primary hover:underline"
+                            >
+                              {v.year} {v.brand} {v.model}
+                            </Link>
+                          </th>
+                          <td className="px-4 py-3.5 capitalize">{v.fuelType}</td>
+                          <td className="px-4 py-3.5">
+                            {v.rangeKm
+                              ? `${v.rangeKm} km${v.rangeTestCycle ? ` (${v.rangeTestCycle})` : ""}`
+                              : "Contact us"}
+                          </td>
+                          <td className="px-4 py-3.5">{formatETB(v.priceETB)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ) : null}
+
+            {faqs.length > 0 ? (
+              <section className="space-y-5">
+                <div className="space-y-2">
+                  <span className="text-secondary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase">
+                    More information
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold font-[family-name:var(--font-display)]">
+                    Frequently asked questions
+                  </h2>
+                </div>
+                <div className="space-y-3">
+                  {faqs.map((faq) => (
+                    <details
+                      key={faq.id}
+                      className="group rounded-xl border border-surface-border dark:border-dark-border bg-white dark:bg-dark-card p-4 sm:p-5 open:border-secondary dark:open:border-primary"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-sm sm:text-base [&::-webkit-details-marker]:hidden">
+                        <span>{faq.question}</span>
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 text-lg text-secondary dark:text-primary transition-transform group-open:rotate-180"
+                        >
+                          ⌄
+                        </span>
+                      </summary>
+                      <p className="mt-4 border-t border-surface-border dark:border-dark-border pt-4 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </details>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+                </div>
+              </section>
+            ) : null}
 
-          {faqs.length > 0 ? (
-            <section className="space-y-4">
-              <h2 className="text-2xl font-bold font-[family-name:var(--font-display)]">
-                Frequently Asked Questions
-              </h2>
-              <div className="space-y-3">
-                {faqs.map((faq) => (
-                  <details
-                    key={faq.id}
-                    className="bg-surface dark:bg-dark-card border border-surface-border dark:border-dark-border rounded-xl p-4"
-                  >
-                    <summary className="font-semibold cursor-pointer text-sm">
-                      {faq.question}
-                    </summary>
-                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {faq.answer}
-                    </p>
-                  </details>
-                ))}
+            {guide.sources && guide.sources.length > 0 ? (
+              <section className="border-t border-surface-border dark:border-dark-border pt-8 space-y-4">
+                <div className="space-y-1">
+                  <span className="text-secondary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase">
+                    Further reading
+                  </span>
+                  <h2 className="text-xl font-bold font-[family-name:var(--font-display)]">
+                    Sources
+                  </h2>
+                </div>
+                <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  {guide.sources.map((src) => (
+                    <li key={src.label} className="flex gap-3 leading-relaxed">
+                      <span className="text-secondary dark:text-primary" aria-hidden="true">
+                        ↗
+                      </span>
+                      {src.url ? (
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-secondary dark:hover:text-primary hover:underline"
+                        >
+                          {src.label}
+                        </a>
+                      ) : (
+                        <span>{src.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            <footer className="rounded-2xl border border-surface-border dark:border-dark-border bg-surface dark:bg-dark-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-1">
+                <h2 className="text-xl font-bold font-[family-name:var(--font-display)]">
+                  Ready to explore your options?
+                </h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  Browse vehicles or speak with the Moges Motors team.
+                </p>
               </div>
-            </section>
-          ) : null}
-
-          {guide.sources && guide.sources.length > 0 ? (
-            <section className="pt-4 border-t border-surface-border dark:border-dark-border space-y-2">
-              <h2 className="text-lg font-bold font-[family-name:var(--font-display)]">
-                Sources
-              </h2>
-              <ul className="list-disc pl-5 text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                {guide.sources.map((src) => (
-                  <li key={src.label}>
-                    {src.url ? (
-                      <a
-                        href={src.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-secondary dark:text-primary hover:underline"
-                      >
-                        {src.label}
-                      </a>
-                    ) : (
-                      src.label
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <footer className="pt-6 border-t border-surface-border dark:border-dark-border flex flex-wrap justify-between items-center gap-4">
-            <Link href="/cars/" className="text-sm text-secondary dark:text-primary hover:underline">
-              ← Browse all cars
-            </Link>
-            <Link
-              href="/contact/"
-              className="bg-primary text-black font-bold px-6 py-2.5 rounded-full text-sm"
-            >
-              Contact Moges Motors
-            </Link>
-          </footer>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/cars/"
+                  className="inline-flex items-center justify-center rounded-full border border-surface-border dark:border-dark-border px-5 py-3 text-sm font-semibold transition-colors hover:border-secondary dark:hover:border-primary hover:text-secondary dark:hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                >
+                  Browse cars
+                </Link>
+                <Link
+                  href="/contact/"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-bold text-black transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                >
+                  Contact us
+                </Link>
+              </div>
+            </footer>
+          </div>
         </article>
       </main>
     </>
