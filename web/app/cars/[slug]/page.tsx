@@ -39,10 +39,34 @@ export async function generateMetadata({
     });
   }
 
-  const title = `${vehicle.year} ${vehicle.brand} ${vehicle.model} — Addis Ababa`;
+  const fullName = `${vehicle.year} ${vehicle.brand} ${vehicle.model}`;
+  const candidateTitle = `${fullName} | Moges Motors`;
+  const absoluteTitle =
+    candidateTitle.length <= 60
+      ? candidateTitle
+      : `${vehicle.year} ${vehicle.model} | Moges Motors`.length <= 60
+        ? `${vehicle.year} ${vehicle.model} | Moges Motors`
+        : `${vehicle.year} ${vehicle.model}`.slice(0, 60);
+
+  const specSnippet = vehicle.rangeKm
+    ? `${vehicle.rangeKm.toLocaleString("en-US")} km range`
+    : vehicle.power
+      ? vehicle.power
+      : vehicle.engine ?? vehicle.fuelType;
+
+  const baseDesc = `Brand-new ${fullName} (${vehicle.fuelType}, ${specSnippet}) at Moges Motors in Bole, Atlas, Addis Ababa. Contact us for full specs and availability.`;
+  const description =
+    baseDesc.length <= 160
+      ? baseDesc
+      : `New ${fullName} (${specSnippet}) at Moges Motors in Bole, Atlas, Addis Ababa. Contact us for specs and availability.`.slice(
+          0,
+          160
+        );
+
   return buildMetadata({
-    title,
-    description: `Brand-new ${vehicle.year} ${vehicle.brand} ${vehicle.model} (${vehicle.fuelType}) at Moges Motors in Bole, Atlas, Addis Ababa. Listed price: ${formatETB(vehicle.priceETB)}. Contact us for specs and availability.`,
+    title: fullName,
+    absoluteTitle,
+    description,
     path: `/cars/${vehicle.slug}/`,
     image: vehicle.images[0],
   });
