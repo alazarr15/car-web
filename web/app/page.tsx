@@ -231,14 +231,14 @@ export default function HomePage() {
                 href={site.consultancyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-black text-white font-bold py-3.5 px-8 rounded-full hover:bg-dark-card transition-colors text-sm whitespace-nowrap"
+                className="bg-black text-white font-bold py-3.5 px-8 rounded-full hover:bg-dark-card hover:scale-105 transition-all text-sm whitespace-nowrap shadow-lg animate-bounce motion-reduce:animate-none"
               >
                 SPEAK TO AN ADVISOR
               </a>
             ) : (
               <Link
                 href={site.servicesVerified ? "/consultancy/" : "/contact/"}
-                className="bg-black text-white font-bold py-3.5 px-8 rounded-full hover:bg-dark-card transition-colors text-sm whitespace-nowrap"
+                className="bg-black text-white font-bold py-3.5 px-8 rounded-full hover:bg-dark-card hover:scale-105 transition-all text-sm whitespace-nowrap shadow-lg animate-bounce motion-reduce:animate-none"
               >
                 SPEAK TO AN ADVISOR
               </Link>
