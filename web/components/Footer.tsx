@@ -165,7 +165,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-dark-border">
-        <div className="container py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-500">
+        <div className="container py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-300">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <p>{site.address.area}, {site.address.city}</p>
         </div>

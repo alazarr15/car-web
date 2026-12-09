@@ -40,19 +40,19 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
 
         <div className="grid grid-cols-2 gap-2 mb-4 pb-4 border-b border-surface-border dark:border-dark-border text-sm text-gray-600 dark:text-gray-400">
           <div className="flex items-center gap-2">
-            <IoPeopleSharp className="text-secondary dark:text-primary text-base shrink-0" />
+            <IoPeopleSharp aria-hidden="true" className="text-secondary dark:text-primary text-base shrink-0" />
             <span>{vehicle.seats ? `${vehicle.seats} Seats` : "Seats: N/A"}</span>
           </div>
           <div className="flex items-center gap-2 capitalize">
-            <MdElectricBolt className="text-secondary dark:text-primary text-base shrink-0" />
+            <MdElectricBolt aria-hidden="true" className="text-secondary dark:text-primary text-base shrink-0" />
             <span>{vehicle.fuelType}</span>
           </div>
           <div className="flex items-center gap-2">
-            <IoIosSpeedometer className="text-secondary dark:text-primary text-base shrink-0" />
+            <IoIosSpeedometer aria-hidden="true" className="text-secondary dark:text-primary text-base shrink-0" />
             <span>{rangeLabel}</span>
           </div>
           <div className="flex items-center gap-2">
-            <SiAutomattic className="text-secondary dark:text-primary text-base shrink-0" />
+            <SiAutomattic aria-hidden="true" className="text-secondary dark:text-primary text-base shrink-0" />
             <span>{vehicle.transmission ?? "Automatic"}</span>
           </div>
         </div>
