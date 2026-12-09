@@ -44,21 +44,24 @@ export default function CarsPage() {
             New Electric Cars for Sale in Addis Ababa
           </h1>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-            Moges Motors lists brand-new electric and hybrid vehicles at our {site.address.area}{" "}
-            showroom in {site.address.city}. Select any vehicle below to view full specifications
-            and listed ETB pricing, or{" "}
+            Moges Motors lists brand-new electric, hybrid, and passenger vehicles at our{" "}
+            {site.address.area} showroom in {site.address.city}. Select any vehicle below to view
+            full specifications, or{" "}
             <Link href="/contact/" className="text-secondary dark:text-primary hover:underline">
               contact us directly
             </Link>
             {site.servicesVerified ? (
               <>
-                {" "}
-                or explore our{" "}
+                , explore our{" "}
                 <Link href="/consultancy/" className="text-secondary dark:text-primary hover:underline">
                   car buying consultancy
                 </Link>
               </>
             ) : null}
+            , or read our{" "}
+            <Link href="/ev/" className="text-secondary dark:text-primary hover:underline">
+              EV guides for Ethiopia
+            </Link>
             .
           </p>
         </div>

@@ -99,8 +99,8 @@ const GUIDES_DATA: Record<string, GuideContent> = {
     verifyTopics: [],
     faqTags: ["ev"],
     recommendedSlugs: [
-      "2025-byd-song-plus",
-      "2025-byd-seagull",
+      "2026-byd-song-plus",
+      "2024-byd-seagull",
       "2023-volkswagen-id4-crozz-pro",
     ],
   },
@@ -179,8 +179,8 @@ const GUIDES_DATA: Record<string, GuideContent> = {
     verifyTopics: [],
     faqTags: ["charging", "ev"],
     recommendedSlugs: [
-      "2025-byd-seagull",
-      "2025-byd-song-plus",
+      "2024-byd-seagull",
+      "2026-byd-song-plus",
       "2024-toyota-bz4x",
     ],
   },

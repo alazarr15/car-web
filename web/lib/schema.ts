@@ -82,8 +82,10 @@ export function buildVehicleSchema(vehicle: Vehicle) {
           ? "Hybrid"
           : "Petrol",
     ...(vehicle.transmission ? { vehicleTransmission: vehicle.transmission } : {}),
+    ...(vehicle.driveType ? { driveWheelConfiguration: vehicle.driveType } : {}),
     ...(vehicle.seats ? { seatingCapacity: vehicle.seats } : {}),
     ...(vehicle.bodyType ? { bodyType: vehicle.bodyType } : {}),
+    ...(vehicle.engine ? { vehicleEngine: { "@type": "EngineSpecification", name: vehicle.engine } } : {}),
     ...(vehicle.color ? { color: vehicle.color } : {}),
     ...(vehicle.vin ? { vehicleIdentificationNumber: vehicle.vin } : {}),
     ...(vehicle.images[0] ? { image: `${site.domain}${vehicle.images[0]}` } : {}),

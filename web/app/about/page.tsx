@@ -73,6 +73,12 @@ export default function AboutPage() {
                 Meet {site.expert.name}
               </Link>
             ) : null}
+            <Link
+              href="/ev/"
+              className="border border-surface-border dark:border-dark-border hover:border-secondary dark:hover:border-primary hover:text-secondary dark:hover:text-primary font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+            >
+              EV Guides
+            </Link>
           </div>
         </section>
 

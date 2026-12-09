@@ -69,27 +69,41 @@ export default async function VehicleDetailPage({
 
   const specRows: Array<{ label: string; value: string }> = [
     { label: "Condition", value: "Brand New" },
+    ...(vehicle.trim ? [{ label: "Trim / Edition", value: vehicle.trim }] : []),
+    ...(vehicle.bodyType ? [{ label: "Body Type", value: vehicle.bodyType }] : []),
     {
       label: "Powertrain",
       value:
         vehicle.fuelType === "electric"
           ? "Electric (BEV)"
           : vehicle.fuelType === "hybrid"
-            ? "Hybrid"
+            ? "Hybrid / EREV"
             : "Petrol",
     },
-    ...(vehicle.seats ? [{ label: "Seats", value: `${vehicle.seats} Seats` }] : []),
+    ...(vehicle.engine ? [{ label: "Engine / Motor", value: vehicle.engine }] : []),
+    ...(vehicle.power ? [{ label: "Power", value: vehicle.power }] : []),
+    ...(vehicle.torque ? [{ label: "Torque", value: vehicle.torque }] : []),
+    ...(vehicle.driveType ? [{ label: "Drive Type", value: vehicle.driveType }] : []),
     ...(vehicle.transmission ? [{ label: "Transmission", value: vehicle.transmission }] : []),
+    ...(vehicle.seats ? [{ label: "Seats", value: `${vehicle.seats} Seats` }] : []),
+    ...(vehicle.electricRangeKm && vehicle.electricRangeKm !== vehicle.rangeKm
+      ? [{ label: "Electric Range", value: `${vehicle.electricRangeKm} km` }]
+      : []),
     {
-      label: "Listed Range",
+      label: vehicle.fuelType === "hybrid" && vehicle.rangeKm ? "Combined Range" : "Listed Range",
       value: vehicle.rangeKm
-        ? `${vehicle.rangeKm} km${vehicle.rangeTestCycle ? ` (${vehicle.rangeTestCycle})` : ""}`
+        ? `${vehicle.rangeKm.toLocaleString("en-US")} km${vehicle.rangeTestCycle ? ` (${vehicle.rangeTestCycle})` : ""}`
         : "Contact us for details",
     },
-    ...(vehicle.bodyType ? [{ label: "Body Type", value: vehicle.bodyType }] : []),
     ...(vehicle.batteryKwh ? [{ label: "Battery Capacity", value: `${vehicle.batteryKwh} kWh` }] : []),
+    ...(vehicle.topSpeed ? [{ label: "Top Speed", value: vehicle.topSpeed }] : []),
+    ...(vehicle.acceleration ? [{ label: "0–100 km/h", value: vehicle.acceleration }] : []),
+    ...(vehicle.fuelEconomy ? [{ label: "Fuel Economy", value: vehicle.fuelEconomy }] : []),
     ...(vehicle.dcFastChargeKw ? [{ label: "DC Fast Charging", value: `${vehicle.dcFastChargeKw} kW` }] : []),
     ...(vehicle.acChargeKw ? [{ label: "AC Charging", value: `${vehicle.acChargeKw} kW` }] : []),
+    ...(vehicle.highlights && vehicle.highlights.length > 0
+      ? [{ label: "Key Features", value: vehicle.highlights.join(" • ") }]
+      : []),
     ...(vehicle.warrantyVehicle ? [{ label: "Vehicle Warranty", value: vehicle.warrantyVehicle }] : []),
     ...(vehicle.warrantyBattery ? [{ label: "Battery Warranty", value: vehicle.warrantyBattery }] : []),
     ...(vehicle.afterSales ? [{ label: "After-Sales Support", value: vehicle.afterSales }] : []),
@@ -235,16 +249,16 @@ export default async function VehicleDetailPage({
                   </details>
                 ))}
               </div>
-              {relatedGuidePublished ? (
-                <div className="pt-2">
-                  <Link
-                    href={`/ev/${vehicle.guideSlug}/`}
-                    className="text-sm text-secondary dark:text-primary font-semibold hover:underline"
-                  >
-                    Read our related EV guide in Ethiopia →
-                  </Link>
-                </div>
-              ) : null}
+              <div className="pt-2 flex flex-wrap gap-4">
+                <Link
+                  href={relatedGuidePublished ? `/ev/${vehicle.guideSlug}/` : "/ev/"}
+                  className="text-sm text-secondary dark:text-primary font-semibold hover:underline"
+                >
+                  {relatedGuidePublished
+                    ? "Read our related EV guide in Ethiopia →"
+                    : "Explore Ethiopian EV guides →"}
+                </Link>
+              </div>
             </div>
           ) : null}
 

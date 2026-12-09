@@ -190,7 +190,7 @@ export default function HomePage() {
               ) : null}
               <div className={site.expert.photo ? "md:col-span-7 space-y-3" : "md:col-span-12 space-y-3"}>
                 <span className="text-secondary dark:text-primary text-xs font-bold tracking-[0.2em] uppercase">
-                  Founder profile
+                  Meet the Founder
                 </span>
                 <h2 className="text-3xl md:text-4xl font-extrabold font-[family-name:var(--font-display)]">
                   Meet <span className="text-secondary dark:text-primary">{site.expert.name}</span>
