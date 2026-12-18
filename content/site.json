@@ -88,7 +88,7 @@
     "items": [
       { "key": "vehiclesSold", "value": "100+", "label": "Vehicles sold" },
       { "key": "clientsAdvised", "value": "500+", "label": "Clients advised" },
-      { "key": "yearsInMarket", "value": "10+", "label": "Years in market" }
+      { "key": "yearsInMarket", "value": "20", "label": "Years in market" }
     ]
   },
   "servicesVerified": true,
@@ -96,10 +96,10 @@
   "expert": {
     "name": "Moges Negash",
     "role": "Founder of Moges Motors",
-    "bio": "With nearly 20 years of experience in the automotive industry, my career has been built at the intersection of automotive engineering, sales leadership, and electric mobility. As the Founder of Moges Motors and Sales & Marketing Manager at Hallel Cars, I help individuals and businesses make informed vehicle purchasing decisions while promoting sustainable transportation solutions.",
+    "bio": "With 20 years of experience in the automotive industry, my career has been built at the intersection of automotive engineering, sales leadership, and electric mobility. As the Founder of Moges Motors and Sales & Marketing Manager at Hallel Cars, I help individuals and businesses make informed vehicle purchasing decisions while promoting sustainable transportation solutions.",
     "photo": "/images/moges-portrait.webp",
     "background": [
-      "Nearly 20 years of experience in the automotive industry",
+      "20 years of experience in the automotive industry",
       "Founder of Moges Motors",
       "Sales & Marketing Manager at Hallel Cars",
       "Expertise in automotive technology, EV and hybrid mobility, sales strategy, market development, and customer engagement"
